@@ -29,7 +29,7 @@
   }
   
   .section-separation {
-    @apply mx-4 md:mx-8 lg:mx-60;
+    @apply mx-4 md:mx-8 lg:mx-40;
   }
   
   .shadow-img {
