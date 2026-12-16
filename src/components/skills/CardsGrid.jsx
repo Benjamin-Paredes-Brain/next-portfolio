@@ -11,7 +11,7 @@ const CardsGrid = ({ items }) => {
     <div className={cn("grid grid-cols-2 md:grid-cols-4")}>
       {items.map((item, idx) => (
         <div
-          key={idx}
+          key={item.title}
           className="relative group block p-2 h-full w-full"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
@@ -19,7 +19,7 @@ const CardsGrid = ({ items }) => {
           <AnimatePresence>
             {hoveredIndex === idx && (
               <motion.span
-                className="absolute inset-0 h-full w-full bg-neutral-200 dark:bg-customColor2/[0.8] block rounded-3xl"
+                className="absolute inset-0 h-full w-full bg-customColor6/60 block rounded-3xl"
                 layoutId="hoverBackground"
                 initial={{ opacity: 0 }}
                 animate={{
@@ -40,11 +40,11 @@ const CardsGrid = ({ items }) => {
             )}
           >
             <div className="text-5xl md:text-6xl lg:text-7xl">
-              <item.icon loading="lazy" style={{ color: item.color }} />
+              <item.icon aria-hidden="true" style={{ color: item.color }} />
             </div>
             <p
               className={cn(
-                "mt-8 text-zinc-400 tracking-wide leading-relaxed text-lg lg:text-xl",
+                "mt-8 text-customColor4 tracking-wide leading-relaxed text-lg lg:text-xl",
               )}
             >
               {item.title}

@@ -1,51 +1,29 @@
 import Image from "next/image";
 
-const About = () => {
+export default function About() {
   return (
     <section id="about" className="section-separation">
       <h2 className="text-stroke title">ABOUT</h2>
-      <div
-        className="mb-8 lg:grid items-center justify-items-center"
-        style={{ gridTemplateColumns: "3fr 1fr" }}
-      >
-        <div className="text-customColor4 flex flex-col gap-4 md:text-lg lg:text-2xl">
+      <div className="grid items-center gap-8 lg:grid-cols-[3fr_1fr]">
+        <div className="space-y-4 text-customColor4 md:text-lg">
           <p>
-            Hi, I&apos;m Benjamin Martin Paredes Brain, a Full Stack Developer
-            based in Córdoba, Argentina, with experience building web
-            applications for real clients. I started my programming journey in
-            2023 and have since focused on creating practical, scalable, and
-            user-oriented digital solutions.
+            I work with clients to understand how they operate and where software can help. I turn those needs into requirements, design the data model and build the application.
           </p>
-
           <p>
-            I&apos;m currently studying a Bachelor&apos;s Degree in Artificial
-            Intelligence and Robotics, while also expanding my background in
-            Data Science, data analysis, visualization, and machine learning.
-            This combination allows me to approach software development with a
-            broader technical perspective, connecting web development, data, and
-            intelligent systems.
+            My work includes management systems for clinics and live events, as well as public websites with tools for managing listings and catalogs. I deliver in small increments and validate each change against the requirements.
           </p>
-
           <p>
-            My work is focused on solving real business and operational problems
-            through software, from management platforms and internal tools to
-            websites optimized for usability, performance, and digital
-            visibility. I value clean architecture, continuous learning, and
-            building solutions that are useful beyond the code itself.
+            I&apos;m studying Artificial Intelligence and Robotics at Universidad Empresarial Siglo 21. My English level is B1 (intermediate).
           </p>
         </div>
-
         <Image
           width={256}
           height={256}
-          priority
-          className="shadow-img object-cover mx-auto lg:h-80"
+          className="shadow-img mx-auto h-auto max-w-full"
           src="/img/web/avatar.webp"
-          alt="Avatar-Benjamin_Paredes"
+          alt="Portrait of Benjamín Paredes"
         />
       </div>
     </section>
   );
-};
-
-export default About;
+}

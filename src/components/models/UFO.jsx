@@ -11,117 +11,46 @@ const UFO = (props) => {
   const lastX = useRef(0);
   const rotationSpeed = useRef(0);
 
-  const [isRotating, setIsRotating] = useState(false);
+  const isRotating = useRef(false);
   const { nodes, materials } = useGLTF(SceneUFO);
   const { gl, viewport } = useThree();
-
-  const handlePointerDown = (event) => {
-    event.stopPropagation();
-    setIsRotating(true);
-
-    const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-    lastX.current = clientX;
-  };
-
-  const handlePointerUp = (event) => {
-    event.stopPropagation();
-    setIsRotating(false);
-  };
-
-  const handlePointerMove = (event) => {
-    event.stopPropagation();
-    if (isRotating) {
-      const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-      const delta = (clientX - lastX.current) / viewport.width;
-      ufoRef.current.rotation.y += delta * 0.01 * Math.PI;
-      lastX.current = clientX;
-      rotationSpeed.current = delta * 0.01 * Math.PI;
-    }
-  };
-
-  const handleKeyDown = (event) => {
-    if (event.key === "ArrowRight") {
-      if (!isRotating) setIsRotating(true);
-
-      ufoRef.current.rotation.y += 0.03 * Math.PI;
-      rotationSpeed.current = 0.007;
-    } else if (event.key === "ArrowLeft") {
-      if (!isRotating) setIsRotating(true);
-
-      ufoRef.current.rotation.y -= 0.03 * Math.PI;
-      rotationSpeed.current = -0.007;
-    }
-  };
-
-  const handleKeyUp = (event) => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      setIsRotating(false);
-    }
-  };
-
-  const handleTouchStart = (e) => {
-    e.stopPropagation();
-    setIsRotating(true);
-
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    lastX.current = clientX;
-  };
-
-  const handleTouchEnd = (e) => {
-    e.stopPropagation();
-    setIsRotating(false);
-  };
-
-  const handleTouchMove = (e) => {
-    e.stopPropagation();
-
-    if (isRotating) {
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const delta = (clientX - lastX.current) / viewport.width;
-
-      ufoRef.current.rotation.y += delta * 0.01 * Math.PI;
-      lastX.current = clientX;
-      rotationSpeed.current = delta * 0.01 * Math.PI;
-    }
-  };
 
   useEffect(() => {
     const canvas = gl.domElement;
 
-    canvas.addEventListener("pointerdown", handlePointerDown, {
-      passive: true,
-    });
-    canvas.addEventListener("pointerup", handlePointerUp, { passive: true });
-    canvas.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
-    window.addEventListener("keydown", handleKeyDown, { passive: true });
-    window.addEventListener("keyup", handleKeyUp, { passive: true });
-    canvas.addEventListener("touchstart", handleTouchStart, { passive: true });
-    canvas.addEventListener("touchend", handleTouchEnd, { passive: true });
-    canvas.addEventListener("touchmove", handleTouchMove, { passive: true });
+    const startRotation = (event) => {
+      canvas.setPointerCapture(event.pointerId);
+      isRotating.current = true;
+      lastX.current = event.clientX;
+    };
+
+    const rotate = (event) => {
+      if (!isRotating.current) return;
+
+      const delta = (event.clientX - lastX.current) / viewport.width;
+      rotationSpeed.current = delta * 0.01 * Math.PI;
+      ufoRef.current.rotation.y += rotationSpeed.current;
+      lastX.current = event.clientX;
+    };
+
+    const stopRotation = () => {
+      isRotating.current = false;
+    };
+
+    canvas.addEventListener("pointerdown", startRotation);
+    canvas.addEventListener("pointermove", rotate);
+    canvas.addEventListener("lostpointercapture", stopRotation);
 
     return () => {
-      canvas.removeEventListener("pointerdown", handlePointerDown);
-      canvas.removeEventListener("pointerup", handlePointerUp);
-      canvas.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("keyup", handleKeyUp);
-      canvas.removeEventListener("touchstart", handleTouchStart);
-      canvas.removeEventListener("touchend", handleTouchEnd);
-      canvas.removeEventListener("touchmove", handleTouchMove);
+      canvas.removeEventListener("pointerdown", startRotation);
+      canvas.removeEventListener("pointermove", rotate);
+      canvas.removeEventListener("lostpointercapture", stopRotation);
     };
-  }, [
-    gl,
-    handlePointerDown,
-    handlePointerUp,
-    handlePointerMove,
-    handleKeyDown,
-    handleTouchMove,
-  ]);
+  }, [gl, viewport.width]);
+
 
   useFrame(() => {
-    if (!isRotating) {
+    if (!isRotating.current) {
       const dampingFactor = 0.01;
       rotationSpeed.current *= dampingFactor;
 
@@ -399,7 +328,7 @@ const UFOCanvas = () => {
 
   return (
     <div className="absolute bottom-10 h-80">
-      <Canvas camera={{ position: [0, 0, 1] }}>
+      <Canvas style={{ touchAction: "pan-y" }} camera={{ position: [0, 0, 1] }}>
         <Suspense fallback={null}>
           <directionalLight position={[1, 1, 1]} intensity={2} />
           <ambientLight intensity={0.5} />

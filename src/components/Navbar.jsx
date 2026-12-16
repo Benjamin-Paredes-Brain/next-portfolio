@@ -23,7 +23,10 @@ const Navbar = () => {
     <header
       className={`${scrolled ? "bg-customColor2 bg-opacity-10 backdrop-blur-md" : "bg-transparent"} sticky inset-0 z-50`}
     >
-      <nav className="flex items-center justify-center section-separation py-4">
+      <a className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:bg-customColor1 focus:p-2 focus:text-white" href="#main-content">
+        Skip to content
+      </a>
+      <nav aria-label="Main navigation" className="flex items-center justify-center section-separation py-4">
         <ul className="flex flex-wrap justify-center text-customColor4 text-sm gap-3 sm:text-base lg:text-2xl lg:gap-8">
           <li>
             <a href="#home">Home</a>

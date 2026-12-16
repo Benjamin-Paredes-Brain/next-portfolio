@@ -1,11 +1,13 @@
-import React from "react";
+import Image from "next/image";
 
-export const PowerBiIcon = () => {
+export function PowerBiIcon() {
   return (
-    <img
+    <Image
       src="/img/icons/powerbi-icon.svg"
-      alt="Power BI Icon"
-      className="w-12 h-12 xl:w-16 xl:h-16"
+      width={64}
+      height={64}
+      alt=""
+      className="h-12 w-12 xl:h-16 xl:w-16"
     />
   );
-};
+}

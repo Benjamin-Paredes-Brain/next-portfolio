@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, Suspense, lazy, useState, useEffect } from "react";
+import { useRef, Suspense, lazy, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import ReCAPTCHA from "react-google-recaptcha";
 import * as Yup from "yup";
@@ -8,14 +8,21 @@ import Swal from "sweetalert2";
 import emailjs from "@emailjs/browser";
 const Meteors = lazy(() => import("./Meteors"));
 
+const captchaSiteKey = process.env.NEXT_PUBLIC_CAPTCHA;
+const emailService = process.env.NEXT_PUBLIC_EMAIL_SERVICE;
+const emailTemplate = process.env.NEXT_PUBLIC_EMAIL_TEMPLATE;
+const emailPublicKey = process.env.NEXT_PUBLIC_EMAIL_KEY;
+const isConfigured = Boolean(captchaSiteKey && emailService && emailTemplate && emailPublicKey);
+
 export function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [recaptchaValue, setRecaptchaValue] = useState("");
   const [recaptchaKey, setRecaptchaKey] = useState(1);
   const form = useRef();
-  const apiCaptchaKey = process.env.NEXT_PUBLIC_CAPTCHA;
 
-  const sendEmail = async (values, { resetForm }) => {
+  const sendEmail = async (_values, { resetForm }) => {
+    if (!isConfigured) return;
+
     if (!recaptchaValue) {
       Swal.fire({
         title: "Error: Complete the captcha",
@@ -29,16 +36,7 @@ export function ContactForm() {
     setLoading(true);
 
     try {
-      const apiEmailService = process.env.NEXT_PUBLIC_EMAIL_SERVICE;
-      const apiEmailTemplate = process.env.NEXT_PUBLIC_EMAIL_TEMPLATE;
-      const apiEmailKey = process.env.NEXT_PUBLIC_EMAIL_KEY;
-
-      await emailjs.sendForm(
-        apiEmailService,
-        apiEmailTemplate,
-        form.current,
-        apiEmailKey,
-      );
+      await emailjs.sendForm(emailService, emailTemplate, form.current, emailPublicKey);
 
       Swal.fire({
         title: "Success",
@@ -74,14 +72,13 @@ export function ContactForm() {
             name: "",
             email: "",
             message: "",
-            recaptcha: "",
           }}
           validationSchema={Yup.object().shape({
-            name: Yup.string().required("Name is required"),
-            email: Yup.string()
+            name: Yup.string().trim().required("Name is required"),
+            email: Yup.string().trim()
               .email("Invalid email address")
               .required("Email is required"),
-            message: Yup.string()
+            message: Yup.string().trim()
               .required("Message is required")
               .min(10, "Message must be at least 10 characters"),
           })}
@@ -98,10 +95,13 @@ export function ContactForm() {
                 type="text"
                 id="name"
                 name="name"
-                placeholder="Jhon Doe"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name && touched.name)}
+                aria-describedby={errors.name && touched.name ? "name-error" : undefined}
               />
               <ErrorMessage
                 name="name"
+                id="name-error"
                 component="div"
                 className="text-red-500"
               />
@@ -112,10 +112,13 @@ export function ContactForm() {
                 type="email"
                 id="email"
                 name="email"
-                placeholder="email@example.com"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email && touched.email)}
+                aria-describedby={errors.email && touched.email ? "email-error" : undefined}
               />
               <ErrorMessage
                 name="email"
+                id="email-error"
                 component="div"
                 className="text-red-500"
               />
@@ -126,32 +129,37 @@ export function ContactForm() {
                 className="bg-transparent rounded-md border border-slate-800 p-4"
                 id="message"
                 name="message"
-                cols="30"
+                aria-invalid={Boolean(errors.message && touched.message)}
+                aria-describedby={errors.message && touched.message ? "message-error" : undefined}
                 rows="4"
               />
               <ErrorMessage
                 name="message"
+                id="message-error"
                 component="div"
                 className="text-red-500"
               />
 
-              <div className="mb-4">
+              {isConfigured ? (
                 <ReCAPTCHA
                   key={recaptchaKey}
-                  sitekey={apiCaptchaKey}
+                  sitekey={captchaSiteKey}
                   onChange={(value) => setRecaptchaValue(value)}
+                  onExpired={() => setRecaptchaValue("")}
                 />
-                {errors.recaptcha && (
-                  <div className="text-red-500">{errors.recaptcha}</div>
-                )}
-              </div>
+              ) : (
+                <p id="contact-delivery-hint" className="text-sm text-customColor3">
+                  The contact form is temporarily unavailable.
+                </p>
+              )}
 
               <button
                 type="submit"
                 className={`inline-flex h-12 animate-shimmer items-center justify-center rounded-md border border-slate-800 bg-transparent bg-[length:200%_100%] px-6 font-medium text-customColor4 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 disabled:cursor-not-allowed`}
-                disabled={loading || !recaptchaValue}
+                disabled={!isConfigured || loading || !recaptchaValue}
+                aria-describedby={isConfigured ? undefined : "contact-delivery-hint"}
               >
-                {loading ? "Sending..." : "Send"}
+                {loading ? "Sending..." : "Send message"}
               </button>
             </Form>
           )}
