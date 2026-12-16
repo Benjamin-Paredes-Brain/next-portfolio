@@ -1,126 +1,112 @@
-import { MdArrowForward } from "react-icons/md";
+const caseStudies = [
+  {
+    id: "clinica-nahas",
+    label: "How I replaced the spreadsheets",
+    problem:
+      "The clinic used Excel spreadsheets to track administrative and financial activity. Staff needed a shared place to maintain records and prepare reports.",
+    approach:
+      "I designed and built the application independently. I kept session and treatment tracking, practitioner records, income and expenses, and reporting in one internal system. The React interface serves administrative staff, while the NestJS backend uses Prisma and PostgreSQL for persistence.",
+    outcome:
+      "The system replaced the spreadsheets for those workflows and remains in production, used by approximately five administrative staff.",
+  },
+  {
+    id: "tixpays",
+    label: "How I connected sales and ticketing",
+    problem:
+      "Multiple sellers can make sales at the same time during an event. Organizers also need to issue tickets, track stock and cash, and consolidate activity for reporting.",
+    approach:
+      "I designed and built the platform independently. I brought sales, ticket issuance, inventory and cash management into the same platform and added exportable reports for organizers. The application uses React, Node.js, Express and MongoDB.",
+    outcome:
+      "The platform supported ticket issuance and concurrent sales at multiple events and remains in production.",
+  },
+];
 
-export const ExperienceTimeline = () => {
-  const workExperiences = [
-    {
-      id: "1",
-      position: "Full Stack Developer Freelance",
-      company: "Clínica Nahas",
-      duration: "February 2026 - May 2026",
-      description:
-        "Developed an operational and financial management platform for a clinic, working closely with management roles to identify internal organization, control, and reporting problems that could be solved through software.",
-      highlights: [
-        "Centralized administrative and financial processes that were previously harder to track consistently.",
-        "Built operational sections for internal staff to register and manage daily activity more efficiently.",
-        "Delivered management-oriented reports to support better decision-making and internal control.",
-      ],
-      technologies: ["NestJS", "React", "Prisma ORM", "PostgreSQL"]
-    },
-    {
-      id: "2",
-      position: "Full Stack Developer Freelance",
-      company: "TixPays",
-      duration: "March 2025 - November 2025",
-      description:
-        "Developed an end-to-end platform for managing sales and consumptions at live events, including real-time ticket generation, stock and bar management, staff roles, and analytics dashboards with exportable reports.",
-      highlights: [
-        "Automated the full sales flow and on-demand ticket issuance during events.",
-        "Reduced stock and cash discrepancies by implementing smart inventory and cash-withdraw tracking.",
-        "Enabled real-time decision-making with live KPIs and downloadable reports for event managers.",
-      ],
-      technologies: ["Node.js", "Express", "MongoDB", "React"],
-    } 
-  ];
+const workExperiences = [
+  {
+    company: "Estética Dra. Marcela Montivero",
+    duration: "December 2026 – Present",
+    status: "In development",
+    description:
+      "I lead requirements, architecture and development for a modular platform covering the website, service catalog and scheduling.",
+    stack: "Astro, React, NestJS, PostgreSQL",
+  },
+  {
+    company: "Clínica Nahas",
+    duration: "February – September 2026",
+    status: "In production",
+    description:
+      "I built an internal system to replace spreadsheets and centralize the clinic’s administrative and financial workflows.",
+    stack: "React, NestJS, Prisma, PostgreSQL",
+    caseId: "clinica-nahas",
+  },
+  {
+    company: "TixPays",
+    duration: "March – November 2025",
+    status: "In production",
+    description:
+      "I built a system for concurrent sales, ticket issuance, inventory and cash management at live events.",
+    stack: "React, Node.js, Express, MongoDB",
+    caseId: "tixpays",
+  },
+  {
+    company: "Inmobiliaria Milanesio",
+    duration: "November 2024 – March 2025",
+    status: "In production",
+    description:
+      "I delivered a public property website and an administration dashboard with search filters, contact forms and technical SEO.",
+    stack: "Next.js, React, Node.js, Express",
+  },
+  {
+    company: "Más que Muebles",
+    duration: "May – August 2024",
+    description:
+      "I built the React frontend and Firebase backend for a product catalog with WhatsApp inquiries, as part of a three-person team working from Figma designs.",
+    stack: "React, Firebase, Sass",
+  },
+];
 
+export function ExperienceTimeline() {
   return (
-    <div className="relative space-y-8 md:space-y-12">
-      {/* Vertical line */}
-      <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-customColor7 via-customColor7 to-transparent" />
-
-      {/* Experience entries */}
-      <div className="space-y-8 md:space-y-12">
-        {workExperiences.map((exp) => (
-          <div key={exp.id} className="relative pl-20 md:pl-24">
-            {/* Timeline dot */}
-            <div className="absolute left-0 top-2 w-3 h-3 rounded-full bg-customColor7 ring-4 ring-customColor1 hover:scale-125 transition-transform" />
-
-            {/* Content */}
-            <div className="space-y-2 md:space-y-3">
-              {/* Position */}
-              <h3 className="text-xl font-bold text-customColor7">
-                {exp.position}
-              </h3>
-
-              {/* Company and duration */}
-              <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
-                <p className="text-base md:text-lg font-bold text-customColor5">
-                  {exp.company}
-                </p>
-                <p className="text-sm text-customColor2">
-                  {exp.duration}
-                </p>
-              </div>
-
-              {/* Description */}
-              {exp.description && (
-                <p className="text-sm md:text-base text-customColor3 leading-relaxed max-w-3xl pt-2">
-                  {exp.description}
-                </p>
-              )}
-
-              {/* Highlights */}
-              {exp.highlights && exp.highlights.length > 0 && (
-                <div className="pt-2">
-                  <p className="text-xs font-bold uppercase tracking-wide text-customColor4 mb-2">
-                    Key achievements
-                  </p>
-                  <ul className="space-y-1.5">
-                    {exp.highlights.map((item, index) => (
-                      <li
-                        key={index}
-                        className="flex items-start gap-2 text-sm md:text-base text-customColor3 max-w-3xl"
-                      >
-                        <span className="mt-1 text-customColor7">•</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* Technologies */}
-              {exp.technologies && exp.technologies.length > 0 && (
-                <div className="pt-2">
-                  <p className="text-xs md:text-sm font-bold uppercase tracking-wide text-customColor4 mb-2">
-                    Main stack
-                  </p>
-                  <div className="flex flex-wrap gap-2 max-w-3xl">
-                    {exp.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-customColor7/30 px-3 py-1 text-xs md:text-sm text-customColor3"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Learn more link */}
-              {exp.link && (
-                <a
-                  href={exp.link}
-                  className="inline-flex items-center gap-2 text-customColor7 hover:text-amber-300 transition-colors text-sm md:text-base font-medium pt-2 group"
-                >
-                  Saber más
-                  <MdArrowForward className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <ol className="ml-2 space-y-8 border-l border-customColor7/60 md:space-y-10">
+      {workExperiences.map(({ company, duration, status, description, stack, caseId }) => (
+        <li key={company} className="relative space-y-2 pl-6 md:pl-9">
+          <span
+            aria-hidden="true"
+            className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-customColor7"
+          />
+          <h3 className="text-xl font-bold text-customColor5 md:text-2xl">{company}</h3>
+          <p className="text-sm text-customColor3">
+            Full Stack Developer · Independent · {duration}
+          </p>
+          {status && <p className="text-sm font-bold text-customColor4">{status}</p>}
+          <p className="max-w-3xl text-customColor3">{description}</p>
+          <p className="text-sm text-customColor3">{stack}</p>
+          {caseId && <CaseStudy caseId={caseId} />}
+        </li>
+      ))}
+    </ol>
   );
-};
+}
+
+function CaseStudy({ caseId }) {
+  const { label, problem, approach, outcome } = caseStudies.find(({ id }) => id === caseId);
+  return (
+    <details className="max-w-3xl rounded-lg border border-customColor7/60 bg-customColor6/20">
+      <summary className="cursor-pointer px-4 py-3 font-bold text-customColor5">{label}</summary>
+      <dl className="space-y-4 border-t border-customColor7/40 px-4 py-4 text-customColor3">
+        <div>
+          <dt className="font-bold text-customColor5">Problem</dt>
+          <dd className="mt-1 leading-relaxed">{problem}</dd>
+        </div>
+        <div>
+          <dt className="font-bold text-customColor5">My role and technical decisions</dt>
+          <dd className="mt-1 leading-relaxed">{approach}</dd>
+        </div>
+        <div>
+          <dt className="font-bold text-customColor5">Outcome</dt>
+          <dd className="mt-1 leading-relaxed">{outcome}</dd>
+        </div>
+      </dl>
+    </details>
+  );
+}

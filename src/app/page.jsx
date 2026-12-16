@@ -11,14 +11,14 @@ const Page = () => {
   return (
     <>
       <Navbar />
-      <span className="space-y-48">
+      <main id="main-content" tabIndex={-1} className="space-y-24 lg:space-y-36">
         <Home />
         <Experience />
         <Projects />
         <Skills />
         <About />
         <Contact />
-      </span>
+      </main>
       <Footer />
     </>
   );

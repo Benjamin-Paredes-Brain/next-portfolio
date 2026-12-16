@@ -11,11 +11,19 @@ const Contact = () => {
         className="flex flex-col items-center lg:grid lg:gap-8"
         style={{ gridTemplateColumns: "1fr 1fr" }}
       >
-        <ContactForm />
+        <div className="w-full space-y-5 text-customColor4">
+          <ContactForm />
+          <a
+            href="https://www.linkedin.com/in/benjamin-martin-paredes-brain/"
+            className="inline-block font-bold underline underline-offset-4"
+          >
+            Connect on LinkedIn
+          </a>
+        </div>
         <Suspense fallback={null}>
-          <span className="flex items-center justify-center relative w-full h-64 mt-12 lg:h-full z-0">
+          <div aria-hidden="true" className="relative z-0 mt-8 flex h-64 w-full items-center justify-center">
             <LazyUFOCanvas />
-          </span>
+          </div>
         </Suspense>
       </div>
     </section>

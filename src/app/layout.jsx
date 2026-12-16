@@ -1,13 +1,17 @@
 import "./globals.css";
 
+const title = "Benjamín Paredes Brain | Full Stack Developer";
+const description = "Full Stack Developer based in Córdoba, Argentina. I build management systems, internal tools and websites for businesses.";
+
 export const metadata = {
-  title: "FULLSTACK DEVELOPER | BENJAMIN PAREDES BRAIN",
-  description:
-    "Fullstack developer specialized in solving problems and creating web applications. Do you need a website or do you want to work together? Contact me!",
+  metadataBase: new URL("https://benjaminparedes.com"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", type: "website" },
   verification: {
     google: "G_QIrTmva-_-QjRgOskQrnVZrPtlYT3W5oTxXA0kx3E",
   },
-  alternates: { canonical: "https://benjaminparedes.com" },
+  alternates: { canonical: "/" },
   icons: "/img/web/ufo.webp",
 };
 

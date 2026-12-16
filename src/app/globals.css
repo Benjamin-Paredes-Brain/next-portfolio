@@ -16,6 +16,18 @@
   
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid #eff8e2;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
   
   body {
@@ -24,7 +36,7 @@
   }
   
   .text-stroke {
-    @apply text-customColor1;
+    @apply text-customColor5;
     text-shadow: -0.6px -0.6px 0 #ffffff, 0.6px -0.6px 0 #ffffff, -0.6px 0.6px 0 #ffffff, 0.6px 0.6px 0 #ffffff;
   }
   
